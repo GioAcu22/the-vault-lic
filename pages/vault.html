@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vault | THE VAULT</title>
+</head>
+<body class="pagina">
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+  <header class="encabezado">
+    <a class="marca" href="inicio.html">THE VAULT</a>
+    <nav aria-label="Principal">
+      <ul class="enlaces">
+        <li><a href="inicio.html">Inicio</a></li>
+        <li><a href="vault.html" aria-current="page">Vault</a></li>
+        <li><a href="suceso.html">Agregar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido" class="vault">
+    <h1>Vault</h1>
+    <div class="vault__distribucion">
+      <article id="detalle-suceso" class="detalle-suceso" aria-labelledby="titulo-suceso">
+        <div class="detalle-suceso__imagen">
+          <div id="imagen-suceso"></div>
+          <p id="sin-imagen-suceso">Este suceso de ejemplo no tiene fotografía.</p>
+        </div>
+        <div class="detalle-suceso__informacion">
+          <h2 id="titulo-suceso">Inicio del proyecto de cátedra</h2>
+          <time id="fecha-suceso" datetime="2026-11-27">2026-11-27</time>
+          <p id="descripcion-suceso">Ejemplo de cómo se presenta un recuerdo seleccionado en la línea de tiempo.</p>
+          <div class="detalle-suceso__acciones">
+            <a id="editar-suceso" class="accion" href="suceso.html?editar=ejemplo">Editar</a>
+            <button id="eliminar-suceso" class="accion" type="button" disabled>Eliminar</button>
+          </div>
+        </div>
+      </article>
+
+      <section id="linea-tiempo" class="linea-tiempo" aria-labelledby="titulo-linea-tiempo">
+        <h2 id="titulo-linea-tiempo">Línea de tiempo</h2>
+        <div id="anios-linea-tiempo" class="linea-tiempo__anios">
+          <section class="linea-tiempo__anio" data-anio="2026" aria-labelledby="anio-2026">
+            <h3 id="anio-2026">2026</h3>
+            <ol class="meses">
+            <li class="mes" data-mes="01">
+              <span class="mes__nombre">Enero</span>
+              <ul class="mes__sucesos" aria-label="Sucesos de Enero"></ul>
+            </li>
+            <li class="mes" data-mes="02">
+              <span class="mes__nombre">Febrero</span>
+              <ul class="mes__sucesos" aria-label="Sucesos de Febrero"></ul>
+            </li>
+            <li class="mes" data-mes="03">
+              <span class="mes__nombre">Marzo</span>
+              <ul class="mes__sucesos" aria-label="Sucesos de Marzo"></ul>
+            </li>
+            <li class="mes" data-mes="04">
+              <span class="mes__nombre">Abril</span>
+              <ul class="mes__sucesos" aria-label="Sucesos de Abril"></ul>
+            </li>
+            <li class="mes" data-mes="05">
+              <span class="mes__nombre">Mayo</span>
+              <ul class="mes__sucesos" aria-label="Sucesos de Mayo"></ul>
+            </li>
+            <li class="mes" data-mes="06">
+              <span class="mes__nombre">Junio</span>
+              <ul class="mes__sucesos" aria-label="Sucesos de Junio"></ul>
+            </li>
+            <li class="mes" data-mes="07">
+              <span class="mes__nombre">Julio</span>
+              <ul class="mes__sucesos" aria-label="Sucesos de Julio"></ul>
+            </li>
+            <li class="mes" data-mes="08">
+              <span class="mes__nombre">Agosto</span>
+              <ul class="mes__sucesos" aria-label="Sucesos de Agosto"></ul>
+            </li>
+            <li class="mes" data-mes="09">
+              <span class="mes__nombre">Septiembre</span>
+              <ul class="mes__sucesos" aria-label="Sucesos de Septiembre"></ul>
+            </li>
+            <li class="mes" data-mes="10">
+              <span class="mes__nombre">Octubre</span>
+              <ul class="mes__sucesos" aria-label="Sucesos de Octubre"></ul>
+            </li>
+            <li class="mes mes--con-sucesos" data-mes="11">
+              <span class="mes__nombre">Noviembre</span>
+              <ul class="mes__sucesos" aria-label="Sucesos de Noviembre">
+                <li>
+                  <button type="button" class="marca-suceso" data-suceso-id="ejemplo"
+                          aria-controls="detalle-suceso" aria-pressed="true"
+                          title="27 de noviembre. Inicio del proyecto de cátedra.">
+                    Inicio del proyecto de cátedra
+                  </button>
+                </li>
+              </ul>
+            </li>
+            <li class="mes" data-mes="12">
+              <span class="mes__nombre">Diciembre</span>
+              <ul class="mes__sucesos" aria-label="Sucesos de Diciembre"></ul>
+            </li>
+            </ol>
+          </section>
+        </div>
+        <div id="vista-previa-suceso" class="suceso-tooltip" role="tooltip" hidden></div>
+      </section>
+    </div>
+    <p id="estado-vault" role="status"></p>
+  </main>
+
+  <footer class="pie">
+    <nav aria-label="Secundaria">
+      <ul class="enlaces">
+        <li><a href="contacto.html">Contáctanos</a></li>
+        <li><a href="desarrolladores.html">Desarrolladores</a></li>
+      </ul>
+    </nav>
+    <small>© THE VAULT</small>
+  </footer>
+</body>
+</html>
