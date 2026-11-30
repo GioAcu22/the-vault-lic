@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agregar o editar un suceso | THE VAULT</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body class="pagina">
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+  <header class="encabezado">
+    <a class="marca" href="inicio.html">THE VAULT</a>
+    <nav aria-label="Principal">
+      <ul class="enlaces">
+        <li><a href="inicio.html">Inicio</a></li>
+        <li><a href="vault.html">Vault</a></li>
+        <li><a href="suceso.html" aria-current="page">Agregar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido" class="gestion">
+    <h1 id="titulo-gestion">Agregar suceso</h1>
+    <form id="form-suceso" class="formulario formulario--suceso" method="post" enctype="multipart/form-data"
+          aria-labelledby="titulo-gestion" data-modo="agregar">
+      <input id="id-suceso" name="id" type="hidden">
+      <div class="gestion__imagen">
+        <label for="archivo-suceso">Imagen del suceso</label>
+        <input id="archivo-suceso" name="imagen" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg"
+               aria-describedby="formatos-imagen">
+        <p id="formatos-imagen">Formatos admitidos: PNG, JPG y JPEG.</p>
+        <div id="vista-previa-imagen" hidden></div>
+      </div>
+      <div class="gestion__campos">
+        <div class="campo">
+          <label for="titulo">Título</label>
+          <input id="titulo" name="titulo" type="text" required>
+        </div>
+        <fieldset class="fecha">
+          <legend>Fecha</legend>
+          <div class="fecha__campos">
+            <div class="campo">
+              <label for="anio">Año</label>
+              <input id="anio" name="anio" type="text" inputmode="numeric" maxlength="4"
+                     pattern="[0-9]{4}" placeholder="AAAA" required>
+            </div>
+            <div class="campo">
+              <label for="mes">Mes</label>
+              <input id="mes" name="mes" type="text" inputmode="numeric" maxlength="2"
+                     pattern="0[1-9]|1[0-2]" placeholder="MM" required>
+            </div>
+            <div class="campo">
+              <label for="dia">Día</label>
+              <input id="dia" name="dia" type="text" inputmode="numeric" maxlength="2"
+                     pattern="0[1-9]|[12][0-9]|3[01]" placeholder="DD" required>
+            </div>
+          </div>
+        </fieldset>
+        <div class="campo">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" name="descripcion" rows="5" required></textarea>
+        </div>
+        <button id="guardar-suceso" type="submit" disabled>Agregar</button>
+      </div>
+    </form>
+    <p id="estado-gestion" role="status"></p>
+  </main>
+
+  <footer class="pie">
+    <nav aria-label="Secundaria">
+      <ul class="enlaces">
+        <li><a href="contacto.html">Contáctanos</a></li>
+        <li><a href="desarrolladores.html">Desarrolladores</a></li>
+      </ul>
+    </nav>
+    <small>© THE VAULT</small>
+  </footer>
+</body>
+</html>
