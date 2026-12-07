@@ -38,7 +38,7 @@
         </div>
         <fieldset class="fecha">
           <legend>Fecha</legend>
-          <div class="fecha__campos">
+          <div class="fecha__campos" >
             <div class="campo" id="campo-anio">
               <label for="anio">Año</label>
               <input id="anio" name="anio" type="text" inputmode="numeric" maxlength="4"
@@ -55,12 +55,13 @@
                      pattern="0[1-9]|[12][0-9]|3[01]" placeholder="DD" required>
             </div>
           </div>
+          <div id="errorFecha"></div>
         </fieldset>
         <div class="campo" id="campo-descripcion">
           <label for="descripcion">Descripción</label>
           <textarea id="descripcion" name="descripcion" rows="5" required></textarea>
         </div>
-        <button id="guardar-suceso" type="submit" disabled>Agregar</button>
+        <button id="guardar-suceso" type="button" >Agregar</button>
       </div>
     </form>
     <p id="estado-gestion" role="status"></p>
