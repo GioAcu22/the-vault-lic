@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agregar o editar un suceso | THE VAULT</title>
+  <title id="tituloWeb">Agregar o editar un suceso | THE VAULT</title>
+  <link rel="stylesheet" href="../css/estilo.css">
 </head>
 <body class="pagina">
   <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
@@ -31,31 +32,31 @@
         <div id="vista-previa-imagen" hidden></div>
       </div>
       <div class="gestion__campos">
-        <div class="campo">
+        <div class="campo" id="campo-titulo">
           <label for="titulo">Título</label>
           <input id="titulo" name="titulo" type="text" required>
         </div>
         <fieldset class="fecha">
           <legend>Fecha</legend>
           <div class="fecha__campos">
-            <div class="campo">
+            <div class="campo" id="campo-anio">
               <label for="anio">Año</label>
               <input id="anio" name="anio" type="text" inputmode="numeric" maxlength="4"
                      pattern="[0-9]{4}" placeholder="AAAA" required>
             </div>
-            <div class="campo">
+            <div class="campo" id="campo-mes">
               <label for="mes">Mes</label>
               <input id="mes" name="mes" type="text" inputmode="numeric" maxlength="2"
                      pattern="0[1-9]|1[0-2]" placeholder="MM" required>
             </div>
-            <div class="campo">
+            <div class="campo" id="campo-dia">
               <label for="dia">Día</label>
               <input id="dia" name="dia" type="text" inputmode="numeric" maxlength="2"
                      pattern="0[1-9]|[12][0-9]|3[01]" placeholder="DD" required>
             </div>
           </div>
         </fieldset>
-        <div class="campo">
+        <div class="campo" id="campo-descripcion">
           <label for="descripcion">Descripción</label>
           <textarea id="descripcion" name="descripcion" rows="5" required></textarea>
         </div>
@@ -74,5 +75,6 @@
     </nav>
     <small>© THE VAULT</small>
   </footer>
+  <script type="module" src="../js/agregarSuceso.js"></script>
 </body>
 </html>
