@@ -1,0 +1,87 @@
+/* Formulario de Agregar y Editar. */
+
+.formulario--suceso {
+  display: flex;
+  flex-direction: column;   /* tablet y móvil: una columna */
+  gap: 1.25rem;
+}
+.gestion__imagen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 11rem;
+  padding: 1.25rem;
+  background: var(--marco);
+  border-radius: var(--radio);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.gestion__imagen > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.gestion__imagen input[type="file"] { max-width: 100%; font: inherit; font-size: 1rem; }
+.gestion__imagen input[type="file"]::file-selector-button {
+  font: inherit;
+  font-size: 1.3rem;
+  padding: .5rem 2.5rem;
+  margin-right: .75rem;
+  background: var(--gris-campo);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.gestion__imagen input[type="file"]::file-selector-button:hover { background: var(--gris-medio); }
+.gestion__imagen p { margin: 0; font-size: .85rem; }
+
+#vista-previa-imagen {
+  width: 100%;
+  height: clamp(10rem, 42vw, 16rem);
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--marco);
+}
+#vista-previa-imagen[hidden] { display: none; }
+
+#vista-previa-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.gestion__campos { display: flex; flex-direction: column; }
+.gestion__campos .campo { margin-bottom: .9rem; }
+
+fieldset.fecha { border: 0; margin: 0 0 .9rem; padding: 0; min-width: 0; }
+.fecha__campos { display: flex; gap: .6rem; }          /* AAAA MM DD en una fila */
+.fecha__campos .campo { flex: 1; margin: 0; }
+.fecha__campos label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.fecha__campos input { text-align: center; padding-left: .4rem; padding-right: .4rem; }
+
+.gestion__campos > button[type="submit"] {
+  align-self: center;
+  margin-top: .5rem;
+  background: var(--gris-medio);
+  font-size: 1.3rem;
+  padding: .5rem 2.5rem;
+}
+.gestion__campos > button[type="submit"]:hover:not(:disabled) { background: #8d8d8d; }
+
+@media (min-width: 600px) {
+  .formulario--suceso { max-width: 720px; margin: 0 auto; }
+  .gestion__imagen { min-height: 14rem; }
+}
+
+@media (min-width: 1024px) {
+  /* Gestión: dos columnas, imagen a la izquierda */
+  .gestion { max-width: none; padding: 2.5rem 3rem; }
+  .formulario--suceso {
+    flex-direction: row;
+    align-items: flex-start;
+    max-width: 1200px;
+    gap: 3rem;
+  }
+  .gestion__imagen { flex: 1 1 45%; min-height: 26rem; align-self: stretch; }
+  .gestion__campos { flex: 1 1 55%; }
+}

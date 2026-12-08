@@ -1,6 +1,8 @@
 // Traemos la clase Suceso y las funciones de imágenes
 import { Suceso } from "./claseSuceso.js";
 import { guardarImagen, obtenerImagen } from "./imagenesDB.js";
+import { obtenerSucesos as leerSucesos, guardarSucesos as escribirSucesos } from "./sucesosStorage.js";
+import { limpiarAviso, mostrarAviso } from "./avisos.js";
 
 // Agarramos los inputs
 const inputTitulo = document.getElementById("titulo");
@@ -13,6 +15,9 @@ const vistaPrevia = document.getElementById("vista-previa-imagen");
 
 // El botón que sirve para agregar o para editar, según el caso
 const botonAgregar = document.getElementById("guardar-suceso");
+const avisoGestion = document.getElementById("estado-gestion");
+const formularioSuceso = document.getElementById("form-suceso");
+const tituloGestion = document.getElementById("titulo-gestion");
 
 //Campo para errores de fecha
 const divFecha = document.getElementById("errorFecha");
@@ -28,6 +33,21 @@ const regexDescripcion = /^[\p{L}\p{N}\s.,;:¡!¿?()"'-]{1,200}$/u; // letras, n
 const TIPOS_IMAGEN = ["image/png", "image/jpeg"];
 const MAX_BYTES_IMAGEN = 2 * 1024 * 1024; // 2 MB
 let urlVistaPrevia = null; // guardamos la url temporal para soltarla después
+
+function alGuardar(guardar) {
+    botonAgregar.addEventListener("click", async () => {
+        botonAgregar.disabled = true;
+        limpiarAviso(avisoGestion);
+        try {
+            await guardar();
+        } catch (error) {
+            mostrarAviso(avisoGestion, "No se pudo guardar el suceso.", "error");
+            console.error(error);
+        } finally {
+            botonAgregar.disabled = false;
+        }
+    });
+}
 
 // ---------- Usuario ----------
 
@@ -95,10 +115,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (modoEditar) {
     const suceso = buscarSuceso(id);
     // Si no existe ese suceso, avisamos y nos salimos
-    if (!suceso) { alert("Suceso no encontrado"); return; }
+    if (!suceso) { mostrarAviso(avisoGestion, "Suceso no encontrado.", "error"); return; }
 
-    tituloWeb.textContent = "Editar suceso";
-    botonAgregar.textContent = "Guardar Edicion";
+    tituloWeb.textContent = "Editar suceso | THE VAULT";
+    tituloGestion.textContent = "Editar suceso";
+    formularioSuceso.dataset.modo = "editar";
+    botonAgregar.textContent = "Guardar cambios";
 
     // Rellenamos el formulario con lo que ya tenía el suceso
     inputTitulo.value = suceso.titulo;
@@ -117,7 +139,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 
-    botonAgregar.addEventListener("click", async () => {
+    alGuardar(async () => {
       // Le pasamos el id para que el suceso no se compare contra sí mismo
       if (validarInputs(suceso.id)) {
         // Si eligió una imagen nueva la guardamos (reemplaza la anterior)
@@ -128,7 +150,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             try {
                 await guardarImagen(claveImagen, archivo);
             } catch (error) {
-                alert("No se pudo guardar la imagen.");
+                mostrarAviso(avisoGestion, "No se pudo guardar la imagen.", "error");
                 return;
             }
         }
@@ -144,15 +166,15 @@ document.addEventListener("DOMContentLoaded", async () => {
           suceso.id
         );
         editarSuceso(suceso.id, sucesoEditado);
-        alert("Se ha editado correctamente el suceso");
+        window.location.href = `vault.html?editado=${suceso.id}`;
       } else {
-        alert("Por favor, corrija los errores en el formulario antes de guardar los cambios.");
+        mostrarAviso(avisoGestion, "Corrige los errores señalados antes de guardar los cambios.", "error");
       }
     });
   } else {
     tituloWeb.textContent = "Agregar";
     botonAgregar.textContent = "Agregar";
-    botonAgregar.addEventListener("click", async () => {
+    alGuardar(async () => {
       // Como es nuevo, no hay id actual que excluir
       if (validarInputs(null)) {
         // El id queda en null, agregarSuceso se encarga de ponerlo
@@ -168,6 +190,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         // Ya con el id asignado guardamos la imagen (si eligió una)
         const archivo = inputArchivo.files[0];
+        let falloImagen = false;
         if (archivo) {
             const claveImagen = claveDeImagen(nuevoSuceso.id);
             try {
@@ -175,7 +198,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 nuevoSuceso.imagen = claveImagen;
                 editarSuceso(nuevoSuceso.id, nuevoSuceso); // actualizamos el suceso con su clave
             } catch (error) {
-                alert("El suceso se guardó, pero no se pudo guardar la imagen.");
+                falloImagen = true;
             }
         }
 
@@ -187,7 +210,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         inputDescripcion.value = "";
         inputArchivo.value = "";
         limpiarVistaPrevia();
-        alert("Se ha agregado correctamente el suceso a Vault");
+        if (falloImagen) {
+            mostrarAviso(avisoGestion, "El suceso se guardó, pero no se pudo guardar la imagen.", "aviso");
+        } else {
+            mostrarAviso(avisoGestion, "Suceso guardado en Vault.");
+        }
       }
     });
   }
@@ -204,11 +231,11 @@ function mostrarError(input, mensaje) {
     const error = document.createElement("i");
     error.classList.add("error");
     error.textContent = mensaje;
-    if(input !== null)
-    {
+    if (input !== null) {
         input.parentNode.insertBefore(error, input.nextSibling);
+    } else {
+        divFecha.appendChild(error);
     }
-    divFecha.appendChild(error);
 }
 
 // Revisa que la fecha exista de verdad (ej: no se vale 31 de febrero)
@@ -304,22 +331,19 @@ function validarInputs(idActual = null) {
 }
 
 // ---------- Manejo de sucesos en localStorage ----------
-const CLAVE = "sucesos";
 const CLAVE_ID = "ultimoIdSuceso"; // aquí guardamos el último id que se usó
 
 // Las claves llevan el usuario pegado, así cada quien tiene lo suyo
-function claveSucesos() { return `${CLAVE}-${obtenerUsuarioActual()}`; }
 function claveContador() { return `${CLAVE_ID}-${obtenerUsuarioActual()}`; }
 
 // Saca la lista del usuario y convierte cada cosa otra vez en un Suceso
 function obtenerSucesos() {
-    const datos = JSON.parse(localStorage.getItem(claveSucesos())) || [];
-    return datos.map(d => new Suceso(d.titulo, d.anio, d.mes, d.dia, d.descripcion, d.imagen, d.id));
+    return leerSucesos(obtenerUsuarioActual());
 }
 
 // Guarda la lista completa del usuario
 function guardarSucesos(lista) {
-    localStorage.setItem(claveSucesos(), JSON.stringify(lista));
+    escribirSucesos(obtenerUsuarioActual(), lista);
 }
 
 // Da el siguiente id del usuario: 1, 2, 3...

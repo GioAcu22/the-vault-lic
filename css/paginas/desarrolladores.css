@@ -1,0 +1,62 @@
+/* Créditos y fichas de los integrantes. */
+
+.desarrolladores h1 { font-size: 2.2rem; margin-bottom: 1.5rem; }
+.equipo {
+  display: grid;
+  grid-template-columns: 1fr;       /* móvil: una columna centrada */
+  gap: 1.75rem;
+  justify-items: center;
+}
+.integrante {
+  --alto-enlaces: 4.5rem;
+  width: min(100%, 320px);
+}
+.integrante h2 { font-size: 1.35rem; margin-bottom: .5rem; line-height: 1.2; }
+.integrante__fotografia {
+  aspect-ratio: 1 / 1.05;
+  background: var(--marco);
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+.integrante__fotografia img { width: 100%; height: 100%; object-fit: cover; }
+.integrante__fotografia {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23555' stroke-width='4' stroke-linejoin='round'%3E%3Cpath d='M8 20h10l4-6h20l4 6h10a2 2 0 0 1 2 2v28a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V22a2 2 0 0 1 2-2z'/%3E%3Ccircle cx='32' cy='36' r='11'/%3E%3Ccircle cx='32' cy='36' r='5' fill='%23555'/%3E%3C/svg%3E") center 32% / 34% no-repeat,
+    var(--marco);
+}
+.integrante__fotografia:has(.integrante__retrato) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) var(--alto-enlaces);
+  background: linear-gradient(#dedede, #aaa);
+}
+.integrante__fotografia .integrante__retrato { min-height: 0; object-fit: contain; }
+.integrante__enlaces {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem 1rem;
+  min-height: var(--alto-enlaces);
+  margin-top: calc(-1 * var(--alto-enlaces)); /* franja inferior sobre la fotografía */
+  padding: .5rem 1rem;
+  background: var(--gris-medio);
+  border-radius: var(--radio);
+  color: var(--blanco);
+}
+.integrante__enlaces a { color: inherit; }
+.integrante__enlaces .integrante__github { color: #17171d; font-weight: 600; }
+
+@media (min-width: 600px) {
+  /* Tablet: cuadrícula de 2 x 2 */
+  .equipo { grid-template-columns: repeat(2, 1fr); gap: 2rem 1.5rem; }
+  .integrante { width: 100%; max-width: 340px; }
+  .integrante h2 { min-height: 2.4em; }
+}
+
+@media (min-width: 1024px) {
+  /* Desarrolladores: una fila de cuatro columnas */
+  .equipo { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .integrante { max-width: none; }
+  .integrante h2 { font-size: 1.3rem; }
+}

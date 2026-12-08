@@ -1,0 +1,6 @@
+/* Página de contacto. */
+
+.contacto h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.contacto__bloque { margin-bottom: 2.5rem; }
+.contacto__bloque h2 { font-size: 2rem; margin-bottom: .75rem; }
+.contacto__bloque p { max-width: 70ch; }

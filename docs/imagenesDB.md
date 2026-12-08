@@ -75,7 +75,7 @@ await borrarImagen("Kevin-imagen-1");
 - **`agregarSuceso.js`:**
   - `guardarImagen` al agregar o editar un suceso con imagen nueva.
   - `obtenerImagen` al editar, para mostrar la imagen que ya tenía.
-- **`vault.html` (listado):** debe usar `obtenerImagen(suceso.imagen)` para pintar las imágenes de cada suceso. Cuando se hace `URL.createObjectURL(blob)`, conviene soltarla con `URL.revokeObjectURL(url)` cuando ya no se necesite.
+- **[Vault](vault.md) (listado):** usa `obtenerImagen(suceso.imagen)` para mostrar la fotografía seleccionada y libera su URL temporal al cambiar de suceso.
 - **Borrar un suceso:** debe llamar `borrarImagen(suceso.imagen)` si `imagen` no es `null`, o el archivo queda guardado sin ningún suceso que lo use.
 - **Eliminar un usuario:** debe borrar también todas sus imágenes (las claves que empiezan con `<usuario>-imagen-`). Este módulo no tiene una función para listar claves, habría que añadirla.
 

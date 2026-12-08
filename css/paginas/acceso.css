@@ -1,0 +1,47 @@
+/* Inicio de sesión y registro. */
+
+.pagina--acceso .encabezado {
+  position: static;
+  background: transparent;
+  margin: 1.5rem 8px 0;
+  min-height: 0;
+  justify-content: center;
+}
+.pagina--acceso .marca {
+  width: min(340px, 70vw);
+  height: 140px;
+  margin: 0 auto;
+  padding: 0;
+  filter: none;
+  mix-blend-mode: multiply;
+}
+.pagina--acceso .pie {
+  background: transparent;
+  color: var(--negro);
+  padding: .5rem;
+}
+
+.acceso {
+  max-width: 580px;
+  padding-top: 1rem;
+  text-align: center;
+}
+.acceso .formulario { text-align: left; }
+.acceso .campo { margin-bottom: 1.1rem; }
+.acceso .formulario > button[type="submit"] {
+  display: block;
+  width: min(100%, 300px);
+  margin: 2rem auto 1rem;
+  background: var(--marco);
+  font-size: 1.35rem;
+}
+.acceso .formulario > button[type="submit"]:hover:not(:disabled) { background: var(--gris-medio); }
+.acceso p { font-size: 1rem; margin-bottom: .5rem; }
+.acceso p button {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  text-decoration: underline;
+  border-radius: 0;
+}
+.acceso p button:hover:not(:disabled) { background: none; opacity: .7; }

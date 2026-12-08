@@ -2,7 +2,7 @@
 
 Script de la página `pages/suceso.html`. Sirve para **dos cosas con el mismo formulario**: agregar un suceso nuevo o editar uno existente. También valida los datos, guarda la lista de sucesos y maneja la imagen.
 
-Se carga en el HTML como módulo y es el único que se enlaza (los otros dos los importa él):
+Se carga en el HTML como módulo. Este script importa la clase `Suceso`, las funciones de imágenes y las de almacenamiento de sucesos.
 
 ```html
 <script type="module" src="../js/agregarSuceso.js"></script>
@@ -21,7 +21,7 @@ Lo decide **la URL**, no el localStorage:
 | Desde el navbar (enlace normal) | `suceso.html` | **Agregar** |
 | Desde el botón editar de `vault.html` | `suceso.html?id=5` | **Editar** el suceso con id 5 |
 
-El script lee el parámetro con `new URLSearchParams(window.location.search).get("id")`. Es modo editar solo si el `id` existe y son puros dígitos (`/^\d+$/`). Si el id no corresponde a ningún suceso del usuario, avisa con un `alert` y no hace nada más.
+El script lee el parámetro con `new URLSearchParams(window.location.search).get("id")`. Es modo editar solo si el `id` existe y son puros dígitos (`/^\d+$/`). Si el id no corresponde a ningún suceso del usuario, muestra un aviso en la página y detiene la edición.
 
 ### IMPORTANTE para `vault.html`
 
@@ -49,9 +49,9 @@ Notas:
 
 1. **Comprueba la sesión.** Si no hay `usuarioActual` en `sessionStorage`, redirige al login (`../index.html`). Ajustar esa ruta si cambia.
 2. **Detecta el modo** (agregar/editar) con el parámetro `id`.
-3. **Cambia la interfaz.** Pone el título (`#tituloWeb`) y el texto del botón (`#guardar-Suceso`) según el modo.
+3. **Cambia la interfaz.** Actualiza el título de la pestaña (`#tituloWeb`), el encabezado del formulario (`#titulo-gestion`) y el texto del botón (`#guardar-suceso`) según el modo.
 4. **En modo editar:** rellena el formulario con los datos del suceso y, si tiene imagen, la trae de IndexedDB y la muestra en `#vista-previa-imagen`.
-5. **Al hacer clic en el botón:** valida, guarda y avisa con `alert`.
+5. **Al hacer clic en el botón:** valida y guarda. En modo agregar muestra un aviso en el formulario. En modo editar vuelve a Vault con el suceso actualizado seleccionado y muestra allí la confirmación.
 
 ### Validación (en este orden)
 
@@ -124,13 +124,13 @@ Este archivo es el script de una página, **no exporta nada**. Las funciones son
 
 - **Login** (`index.html` y su script): debe guardar la sesión con
   `sessionStorage.setItem("usuarioActual", nombre)`. Sin eso, esta página redirige al login. Usar siempre el mismo valor (`"Kevin"` y `"kevin"` serían usuarios distintos).
-- **`vault.html`** (listado): debe leer `localStorage.getItem("sucesos-" + usuario)`, hacer `JSON.parse` y pintar los sucesos. Para la imagen usa `obtenerImagen(suceso.imagen)` de `imagenesDB.js`. Como este archivo no exporta sus funciones, `vault.html` tiene que leer la lista por su cuenta, o se pueden mover las funciones de localStorage a un módulo compartido.
+- **[Vault](vault.md)** (listado): usa `obtenerSucesos(usuario)` de [sucesosStorage.js](sucesosStorage.md) para leer y reconstruir las instancias de `Suceso`. Para la imagen usa `obtenerImagen(suceso.imagen)` de `imagenesDB.js`.
 - **Borrar un suceso** (en el listado): además de quitarlo de la lista, debe llamar a `borrarImagen(suceso.imagen)` si tiene imagen, para no dejarla huérfana. No hay que tocar el contador de ids.
 - **Cerrar sesión:** `sessionStorage.removeItem("usuarioActual")` y redirigir al login.
 
 ## Elementos que debe tener el HTML
 
-`#tituloWeb`, `#titulo`, `#anio`, `#mes`, `#dia`, `#descripcion`, `#archivo-suceso`, `#vista-previa-imagen` y `#guardar-Suceso`.
+`#tituloWeb`, `#titulo`, `#anio`, `#mes`, `#dia`, `#descripcion`, `#archivo-suceso`, `#vista-previa-imagen` y `#guardar-suceso`.
 
 El botón debe ser `type="button"` si está dentro de un `<form>`; si no, el formulario se envía y la página se recarga.
 
@@ -138,4 +138,4 @@ El botón debe ser `type="button"` si está dentro de un `<form>`; si no, el for
 
 - Los datos viven en el navegador: cualquiera con DevTools puede verlos, y `localhost` y `127.0.0.1` tienen datos distintos.
 - Si se crea un suceso con imagen, el suceso se escribe dos veces (primero para obtener el id y luego con la clave de la imagen).
-- Después de guardar no redirige a ningún lado, solo muestra un `alert`.
+- Después de agregar un suceso, permanece en el formulario para poder registrar otro.

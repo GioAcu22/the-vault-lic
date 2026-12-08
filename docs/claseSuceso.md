@@ -51,7 +51,7 @@ Recibe los datos por el constructor y los asigna como propiedades:
   - crear un suceso nuevo (con `id` en `null`),
   - recrear los sucesos al leerlos de localStorage,
   - crear el suceso editado (pasando el `id` y la `imagen` originales).
-- **`vault.html` (listado):** si necesita instancias de `Suceso` al leer la lista, debe importar la clase igual, con `<script type="module">`. Si solo muestra datos, le basta con el resultado de `JSON.parse`.
+- **[Vault](vault.md):** recibe instancias de `Suceso` al leer la lista con [sucesosStorage.js](sucesosStorage.md), que importa la clase y reconstruye los objetos.
 - **`imagenesDB.js`:** no la usa ni la conoce. Solo interactúa a través del campo `imagen` (la clave).
 
 ## Ejemplo de uso
@@ -68,6 +68,6 @@ const existente = new Suceso("El principito", "2023", "05", "15", "Hola mundo", 
 
 ## Reglas a respetar
 
-- Si se agregan campos nuevos a la clase, añadirlos también al `new Suceso(...)` que reconstruye los datos en `obtenerSucesos()` (en `agregarSuceso.js`), o se perderían al leer.
+- Si se agregan campos nuevos a la clase, añadirlos también al `new Suceso(...)` que reconstruye los datos en `obtenerSucesos(usuario)` (en `sucesosStorage.js`), o se perderían al leer.
 - Mantener `anio`, `mes` y `dia` como **texto con ceros**, porque las comparaciones de "un suceso por día" son entre textos (`"05"` no es igual a `5`).
 - El archivo debe cargarse como módulo (`export` necesita `type="module"` en quien lo importa).

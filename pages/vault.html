@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vault | THE VAULT</title>
   <link rel="stylesheet" href="../css/estilo.css">
+  <link rel="stylesheet" href="../css/paginas/vault.css">
+  <link rel="stylesheet" href="../css/paginas/linea-tiempo.css">
 </head>
 <body class="pagina">
   <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
@@ -15,6 +17,7 @@
         <li><a href="inicio.html">Inicio</a></li>
         <li><a href="vault.html" aria-current="page">Vault</a></li>
         <li><a href="suceso.html">Agregar</a></li>
+        <li><button id="cerrar-sesion" class="accion" type="button" hidden>Cerrar sesión</button></li>
       </ul>
     </nav>
   </header>
@@ -22,91 +25,55 @@
   <main id="contenido" class="vault">
     <h1>Vault</h1>
     <div class="vault__distribucion">
-      <article id="detalle-suceso" class="detalle-suceso" aria-labelledby="titulo-suceso">
+      <article id="detalle-suceso" class="detalle-suceso" aria-labelledby="titulo-suceso" hidden>
         <div class="detalle-suceso__imagen">
           <div id="imagen-suceso"></div>
-          <p id="sin-imagen-suceso">Este suceso de ejemplo no tiene fotografía.</p>
+          <p id="sin-imagen-suceso">Este suceso no tiene fotografía.</p>
         </div>
         <div class="detalle-suceso__informacion">
-          <h2 id="titulo-suceso">Inicio del proyecto de cátedra</h2>
-          <time id="fecha-suceso" datetime="2026-11-27">2026-11-27</time>
-          <p id="descripcion-suceso">Ejemplo de cómo se presenta un recuerdo seleccionado en la línea de tiempo.</p>
+          <h2 id="titulo-suceso"></h2>
+          <time id="fecha-suceso"></time>
+          <p id="descripcion-suceso"></p>
           <div class="detalle-suceso__acciones">
-            <a id="editar-suceso" class="accion" href="suceso.html?editar=ejemplo">Editar</a>
-            <button id="eliminar-suceso" class="accion" type="button" disabled>Eliminar</button>
+            <a id="editar-suceso" class="accion">Editar</a>
+            <button id="eliminar-suceso" class="accion" type="button" aria-haspopup="dialog" aria-controls="dialogo-eliminar">Eliminar</button>
           </div>
+          <details id="efemeride" class="efemeride">
+            <summary class="efemeride__encabezado">
+              <span id="titulo-efemeride">Ese día en la historia</span>
+              <span id="dia-efemeride" hidden></span>
+            </summary>
+            <p id="texto-efemeride" aria-live="polite"></p>
+            <a id="fuente-efemeride" target="_blank" rel="noopener noreferrer" hidden>Fuente: Wikipedia</a>
+          </details>
         </div>
       </article>
 
-      <section id="linea-tiempo" class="linea-tiempo" aria-labelledby="titulo-linea-tiempo">
-        <h2 id="titulo-linea-tiempo">Línea de tiempo</h2>
-        <div id="anios-linea-tiempo" class="linea-tiempo__anios">
-          <section class="linea-tiempo__anio" data-anio="2026" aria-labelledby="anio-2026">
-            <h3 id="anio-2026">2026</h3>
-            <ol class="meses">
-            <li class="mes" data-mes="01">
-              <span class="mes__nombre">Enero</span>
-              <ul class="mes__sucesos" aria-label="Sucesos de Enero"></ul>
-            </li>
-            <li class="mes" data-mes="02">
-              <span class="mes__nombre">Febrero</span>
-              <ul class="mes__sucesos" aria-label="Sucesos de Febrero"></ul>
-            </li>
-            <li class="mes" data-mes="03">
-              <span class="mes__nombre">Marzo</span>
-              <ul class="mes__sucesos" aria-label="Sucesos de Marzo"></ul>
-            </li>
-            <li class="mes" data-mes="04">
-              <span class="mes__nombre">Abril</span>
-              <ul class="mes__sucesos" aria-label="Sucesos de Abril"></ul>
-            </li>
-            <li class="mes" data-mes="05">
-              <span class="mes__nombre">Mayo</span>
-              <ul class="mes__sucesos" aria-label="Sucesos de Mayo"></ul>
-            </li>
-            <li class="mes" data-mes="06">
-              <span class="mes__nombre">Junio</span>
-              <ul class="mes__sucesos" aria-label="Sucesos de Junio"></ul>
-            </li>
-            <li class="mes" data-mes="07">
-              <span class="mes__nombre">Julio</span>
-              <ul class="mes__sucesos" aria-label="Sucesos de Julio"></ul>
-            </li>
-            <li class="mes" data-mes="08">
-              <span class="mes__nombre">Agosto</span>
-              <ul class="mes__sucesos" aria-label="Sucesos de Agosto"></ul>
-            </li>
-            <li class="mes" data-mes="09">
-              <span class="mes__nombre">Septiembre</span>
-              <ul class="mes__sucesos" aria-label="Sucesos de Septiembre"></ul>
-            </li>
-            <li class="mes" data-mes="10">
-              <span class="mes__nombre">Octubre</span>
-              <ul class="mes__sucesos" aria-label="Sucesos de Octubre"></ul>
-            </li>
-            <li class="mes mes--con-sucesos" data-mes="11">
-              <span class="mes__nombre">Noviembre</span>
-              <ul class="mes__sucesos" aria-label="Sucesos de Noviembre">
-                <li>
-                  <button type="button" class="marca-suceso" data-suceso-id="ejemplo"
-                          aria-controls="detalle-suceso" aria-pressed="true"
-                          title="27 de noviembre. Inicio del proyecto de cátedra.">
-                    Inicio del proyecto de cátedra
-                  </button>
-                </li>
-              </ul>
-            </li>
-            <li class="mes" data-mes="12">
-              <span class="mes__nombre">Diciembre</span>
-              <ul class="mes__sucesos" aria-label="Sucesos de Diciembre"></ul>
-            </li>
-            </ol>
-          </section>
+      <section id="linea-tiempo" class="linea-tiempo" aria-labelledby="titulo-linea-tiempo" aria-roledescription="carrusel">
+        <div class="linea-tiempo__encabezado">
+          <h2 id="titulo-linea-tiempo">Línea de tiempo</h2>
+          <div id="controles-linea-tiempo" class="linea-tiempo__controles" hidden>
+            <button id="suceso-anterior" type="button" aria-label="Suceso anterior" aria-controls="anios-linea-tiempo" aria-disabled="true">←</button>
+            <button id="suceso-siguiente" type="button" aria-label="Suceso siguiente" aria-controls="anios-linea-tiempo" aria-disabled="true">→</button>
+          </div>
         </div>
-        <div id="vista-previa-suceso" class="suceso-tooltip" role="tooltip" hidden></div>
+        <div id="anios-linea-tiempo" class="linea-tiempo__anios" hidden></div>
+        <span id="seleccion-linea-tiempo" class="solo-lectores" role="status"></span>
       </section>
     </div>
     <p id="estado-vault" role="status"></p>
+    <p id="aviso-vault" class="aviso-temporal" role="status"></p>
+    <dialog id="dialogo-eliminar" class="dialogo-eliminar" aria-labelledby="titulo-dialogo-eliminar"
+            aria-describedby="mensaje-dialogo-eliminar">
+      <form method="dialog">
+        <h2 id="titulo-dialogo-eliminar">Eliminar suceso</h2>
+        <p id="mensaje-dialogo-eliminar">¿Quieres eliminar «<strong id="nombre-suceso-eliminar"></strong>»?</p>
+        <div class="dialogo-eliminar__acciones">
+          <button type="submit" value="cancelar" autofocus>Cancelar</button>
+          <button type="submit" value="eliminar">Eliminar</button>
+        </div>
+      </form>
+    </dialog>
   </main>
 
   <footer class="pie">
@@ -118,5 +85,6 @@
     </nav>
     <small>© THE VAULT</small>
   </footer>
+  <script type="module" src="../js/vault.js"></script>
 </body>
 </html>

@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inicio | THE VAULT</title>
   <link rel="stylesheet" href="../css/estilo.css">
+  <link rel="stylesheet" href="../css/paginas/inicio.css">
 </head>
-<body class="pagina">
+<body class="pagina pagina--inicio">
   <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
   <header class="encabezado">
     <a class="marca" href="inicio.html">THE VAULT</a>
@@ -20,12 +21,32 @@
   </header>
 
   <main id="contenido" class="inicio">
-    <h1>Bienvenido, <span id="nombre-usuario">Usuario</span></h1>
-    <hr>
-    <p>THE VAULT es un baúl digital para guardar recuerdos personales y ordenar acontecimientos históricos.</p>
-    <p>En <a href="suceso.html">Agregar</a> puedes registrar un suceso con su fecha, descripción e imagen.
-       En <a href="vault.html">Vault</a> puedes recorrer los meses y seleccionar una marca para consultar el detalle.</p>
-    <p class="eslogan">Una nueva forma de guardar tus recuerdos</p>
+    <div class="inicio__presentacion">
+      <div class="inicio__texto">
+        <h1>Una nueva forma de guardar tus recuerdos</h1>
+        <p>THE VAULT es un baúl digital para guardar recuerdos personales y ordenar acontecimientos históricos.</p>
+      </div>
+      <div class="inicio__foto">
+        <img src="../imagenes/inicio-recuerdos.jpg" width="1536" height="1024" alt="">
+      </div>
+    </div>
+
+    <nav aria-label="Accesos rápidos">
+      <ul class="inicio__accesos">
+        <li>
+          <a class="inicio__acceso" href="suceso.html">
+            <span><strong>Agregar un suceso</strong>Registra un recuerdo con su fecha, descripción e imagen.</span>
+            <span class="inicio__flecha" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="inicio__acceso" href="vault.html">
+            <span><strong>Explorar Vault</strong>Recorre la línea de tiempo y consulta los detalles de cada recuerdo.</span>
+            <span class="inicio__flecha" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
   </main>
 
   <footer class="pie">

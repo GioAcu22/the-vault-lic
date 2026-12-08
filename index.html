@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Acceso | THE VAULT</title>
   <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/paginas/acceso.css">
 </head>
 <body class="pagina pagina--acceso">
   <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
@@ -13,7 +14,7 @@
   </header>
 
   <main id="contenido" class="acceso">
-    <h1 id="titulo-acceso">Iniciar sesión</h1>
+    <h1 id="titulo-acceso" class="solo-lectores">Iniciar sesión</h1>
     <form id="form-acceso" class="formulario" method="post" aria-labelledby="titulo-acceso" data-modo="ingreso">
       <div class="campo">
         <label for="usuario">Usuario</label>
@@ -25,7 +26,7 @@
       </div>
       <button id="confirmar-acceso" type="submit" disabled>Iniciar sesión</button>
     </form>
-    <p>¿No tienes cuenta? <button id="alternar-acceso" type="button" disabled>Registrarse</button></p>
+    <p><span id="pregunta-acceso">¿No tienes cuenta?</span> <button id="alternar-acceso" type="button" disabled>Registrarse</button></p>
     <p id="estado-acceso" role="status"></p>
     <p><a href="pages/inicio.html">Ver la página de inicio del prototipo</a></p>
   </main>
@@ -33,6 +34,6 @@
   <footer class="pie">
     <small>© THE VAULT</small>
   </footer>
-  <script src="js/login.js"></script>
+  <script type="module" src="js/login.js"></script>
 </body>
 </html>
